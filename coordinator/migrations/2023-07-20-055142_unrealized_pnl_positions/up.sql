@@ -2,4 +2,4 @@
 ALTER TABLE
     positions
 ADD
-    COLUMN "unrealized_pnl" BIGINT;
+    COLUMN "unrealized_pnl_sat" BIGINT;
