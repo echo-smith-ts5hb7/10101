@@ -105,45 +105,44 @@ class _ExecuteUsdpPaymentState extends State<ExecuteUsdpPayment> {
         }
     }
 
-    return SafeArea(
-      child: Container(
-          color: Colors.white,
-          padding: const EdgeInsets.all(20),
+    return Container(
+      color: Colors.white,
+      padding: const EdgeInsets.all(20),
+      child: SafeArea(
           child: Center(
-            child: Column(
-              children: [
-                const SizedBox(height: 25),
-                icon,
-                const SizedBox(height: 25),
-                Text(text, style: const TextStyle(fontSize: 22)),
-                const Spacer(),
-                Visibility(
-                    visible: timeout ||
-                        [PaymentStatus.success, PaymentStatus.failed]
-                            .contains(paymentChangeNotifier.getPaymentStatus()),
-                    child: SizedBox(
-                      width: MediaQuery.of(context).size.width * 0.9,
-                      child: ElevatedButton(
-                          onPressed: () => GoRouter.of(context).go(WalletScreen.route),
-                          style: ButtonStyle(
-                              padding:
-                                  MaterialStateProperty.all<EdgeInsets>(const EdgeInsets.all(15)),
-                              backgroundColor: MaterialStateProperty.resolveWith((states) {
-                                return tenTenOnePurple;
-                              }),
-                              shape: MaterialStateProperty.resolveWith((states) {
-                                return RoundedRectangleBorder(
-                                    borderRadius: BorderRadius.circular(30.0),
-                                    side: const BorderSide(color: tenTenOnePurple));
-                              })),
-                          child: const Text(
-                            "Done",
-                            style: TextStyle(fontSize: 18, color: Colors.white),
-                          )),
-                    ))
-              ],
-            ),
-          )),
+        child: Column(
+          children: [
+            const SizedBox(height: 25),
+            icon,
+            const SizedBox(height: 25),
+            Text(text, style: const TextStyle(fontSize: 22)),
+            const Spacer(),
+            Visibility(
+                visible: timeout ||
+                    [PaymentStatus.success, PaymentStatus.failed]
+                        .contains(paymentChangeNotifier.getPaymentStatus()),
+                child: SizedBox(
+                  width: MediaQuery.of(context).size.width * 0.9,
+                  child: ElevatedButton(
+                      onPressed: () => GoRouter.of(context).go(WalletScreen.route),
+                      style: ButtonStyle(
+                          padding: MaterialStateProperty.all<EdgeInsets>(const EdgeInsets.all(15)),
+                          backgroundColor: MaterialStateProperty.resolveWith((states) {
+                            return tenTenOnePurple;
+                          }),
+                          shape: MaterialStateProperty.resolveWith((states) {
+                            return RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(30.0),
+                                side: const BorderSide(color: tenTenOnePurple));
+                          })),
+                      child: const Text(
+                        "Done",
+                        style: TextStyle(fontSize: 18, color: Colors.white),
+                      )),
+                ))
+          ],
+        ),
+      )),
     );
   }
 }
